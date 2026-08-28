@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics - STD 5 | Division Methods</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+body{font-family:'Nunito',sans-serif;background:#f0fdf4;color:#0f172a}
+.app-container{max-width:800px;margin:0 auto;min-height:100vh;background:#fff}
+.screen{display:none;padding:20px}.screen.active{display:block}
+.btn-main{padding:12px 20px;border-radius:12px;font-weight:800;display:flex;align-items:center;gap:12px;width:100%;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2);text-align:left}
+.btn-action{background:#10b981;color:#fff;padding:10px 20px;border-radius:8px;font-weight:800;box-shadow:0 4px 0 #059669;cursor:pointer}
+.header{background:#047857;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;border-radius:16px;margin-bottom:20px}
+.header h1{font-size:1.1rem;font-weight:800;margin:0}
+.back-btn{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:1.2rem;padding:4px 12px;border-radius:8px;cursor:pointer}
+.category-card{background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:20px}
+.category-title{font-size:1.15rem;font-weight:800;margin-bottom:16px;border-bottom:2px dashed #cbd5e1;padding-bottom:8px}
+.content-card{background:#fff;border:2px solid #a7f3d0;border-radius:12px;padding:16px;margin-bottom:16px}
+.quiz-opt,.match-item{padding:12px;background:#f1f5f9;border:2px solid #cbd5e1;border-radius:8px;cursor:pointer;text-align:center;font-weight:800}
+.match-item.selected{background:#bae6fd;border-color:#0284c7}
+.match-item.matched{background:#bbf7d0;border-color:#16a34a;color:#16a34a}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.memory-card{aspect-ratio:1;background:#14b8a6;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;color:transparent;cursor:pointer;box-shadow:0 4px 0 #0f766e;padding:6px;text-align:center}
+.memory-card.revealed,.memory-card.matched{background:#fff;color:#1f2937;border:2px solid #14b8a6;box-shadow:none}
+.memory-card.matched{background:#d1fae5;border-color:#059669}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 24px;border-radius:8px;z-index:1000;display:none;font-weight:800;max-width:90%;text-align:center}
+.toast.show{display:block}
+.race-track{height:40px;background:#e2e8f0;border-radius:20px;position:relative;margin:20px 0;border:2px solid #cbd5e1}
+.car{font-size:2rem;position:absolute;top:-5px;left:0;transition:left .3s}
+input.game-input{width:100%;padding:10px;border:2px solid #cbd5e1;border-radius:8px;font-size:1.1rem;text-align:center;font-weight:800;margin-bottom:10px}
+@media print{.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<div class="app-container">
+<div id="homeScreen" class="screen active">
+  <div class="text-center mb-6 pt-2">
+    <h1 class="text-3xl font-extrabold text-emerald-800">Mathematics — STD 5</h1>
+    <p class="text-emerald-600 font-extrabold">Unit 4: Division Methods</p>
+    <p class="text-sm text-gray-500">Sharing • Inverse of multiply • Partial quotients • Remainder</p>
+  </div>
+  <div class="category-card border-blue-200"><h3 class="category-title text-blue-800">📖 1. Learn</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-blue-500" onclick="showScreen('learn1')"><span class="text-2xl">🍬</span> Sharing</button>
+      <button class="btn-main bg-cyan-500" onclick="showScreen('learn2')"><span class="text-2xl">🔁</span> Inverse of multiply</button>
+      <button class="btn-main bg-sky-500" onclick="showScreen('learn3')"><span class="text-2xl">📥</span> Partial quotients</button>
+      <button class="btn-main bg-indigo-500" onclick="showScreen('learn4')"><span class="text-2xl">➕</span> Quotient + remainder</button>
+    </div>
+  </div>
+  <div class="category-card border-pink-200"><h3 class="category-title text-pink-800">🎯 2. Practise</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-pink-500" onclick="initShare();showScreen('shareScreen')"><span class="text-2xl">👥</span> Equal share</button>
+      <button class="btn-main bg-rose-500" onclick="initInv();showScreen('invScreen')"><span class="text-2xl">✖️</span> Related multiply</button>
+      <button class="btn-main bg-fuchsia-500" onclick="initDiv();showScreen('divScreen')"><span class="text-2xl">➗</span> Divide</button>
+      <button class="btn-main bg-purple-500" onclick="initRem();showScreen('remScreen')"><span class="text-2xl">🧩</span> Remainder hunter</button>
+    </div>
+  </div>
+  <div class="category-card border-amber-200"><h3 class="category-title text-amber-800">🧩 3. Think</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-amber-500" onclick="initPart();showScreen('partScreen')"><span class="text-2xl">🪜</span> Partial steps</button>
+      <button class="btn-main bg-orange-500" onclick="initEq();showScreen('eqScreen')"><span class="text-2xl">📝</span> a = bq + r</button>
+      <button class="btn-main bg-yellow-500 text-gray-900" onclick="initArr();showScreen('arrScreen')"><span class="text-2xl">🔘</span> Array / groups</button>
+      <button class="btn-main bg-lime-500" onclick="initWord();showScreen('wordScreen')"><span class="text-2xl">📦</span> Word problems</button>
+    </div>
+  </div>
+  <div class="category-card border-teal-200"><h3 class="category-title text-teal-800">🎮 4. Games</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-teal-500" onclick="initMem();showScreen('memScreen')"><span class="text-2xl">🃏</span> Memory</button>
+      <button class="btn-main bg-emerald-500" onclick="initRace();showScreen('raceScreen')"><span class="text-2xl">🏎️</span> Division race</button>
+      <button class="btn-main bg-green-500" onclick="initQuick();showScreen('quickScreen')"><span class="text-2xl">⚡</span> Speed quiz</button>
+      <button class="btn-main bg-cyan-600" onclick="initDots();showScreen('dotsScreen')"><span class="text-2xl">🔵</span> Make groups</button>
+    </div>
+  </div>
+  <div class="category-card border-emerald-200"><h3 class="category-title text-emerald-800">📝 5. Exam corner</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-teal-600" onclick="initQuiz();showScreen('quizScreen')"><span class="text-2xl">❓</span> Mega quiz</button>
+      <button class="btn-main bg-emerald-600" onclick="showScreen('matchScreen')"><span class="text-2xl">🔗</span> Cross match</button>
+      <button class="btn-main bg-green-600" onclick="showScreen('modelQPScreen')"><span class="text-2xl">📋</span> Model paper</button>
+      <button class="btn-main bg-lime-600" onclick="showScreen('unitTestScreen')"><span class="text-2xl">📄</span> Unit test</button>
+    </div>
+  </div>
+</div>
+
+<div id="learn1" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Sharing</h1></div>
+  <div class="content-card text-sm space-y-3">
+    <p>20 sweets for 5 children → each gets <b>4</b>. That is 20 ÷ 5 = 4.</p>
+    <p>40 litres of water poured equally into 8 cans → 5 litres each. 40 ÷ 8 = 5.</p>
+    <p>Division is equal sharing or equal grouping.</p>
+  </div>
+</div>
+<div id="learn2" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Inverse</h1></div>
+  <div class="content-card text-sm space-y-3">
+    <p>If 5 × 4 = 20, then 20 ÷ 5 = 4 and 20 ÷ 4 = 5.</p>
+    <p>Division undoes multiplication. Use tables to divide.</p>
+    <p>96 ÷ 8: think “8 times what is 96?” 8 × 12 = 96, so quotient 12.</p>
+  </div>
+</div>
+<div id="learn3" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Partial quotients</h1></div>
+  <div class="content-card text-sm space-y-3">
+    <p>192 ÷ 8: take 10 eights = 80, left 112; another 10 eights = 80, left 32; 4 eights = 32. Quotient 10+10+4 = <b>24</b>.</p>
+    <p>96 ÷ 8: 10 eights = 80, left 16 = 2 eights. Quotient <b>12</b>.</p>
+    <p>Write one box and subtract chunks of the divisor.</p>
+  </div>
+</div>
+<div id="learn4" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Remainder</h1></div>
+  <div class="content-card text-sm space-y-3">
+    <p>Not every division is exact. 21 ÷ 5 = 4 remainder 1 because 21 = 5×4 + 1.</p>
+    <p>135 = 4×33 + 3, so 135 ÷ 4 = 33 remainder 3.</p>
+    <p>Remainder is always <b>smaller</b> than the divisor.</p>
+    <p>Check: divisor × quotient + remainder = dividend.</p>
+  </div>
+</div>
+
+<div id="shareScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Share</h1></div><div class="content-card text-center"><p class="font-extrabold mb-3" id="shQ"></p><div class="grid grid-cols-2 gap-3" id="shOpts"></div></div></div>
+<div id="invScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Inverse</h1></div><div class="content-card text-center"><p class="font-extrabold mb-3" id="ivQ"></p><div class="grid grid-cols-2 gap-3" id="ivOpts"></div></div></div>
+<div id="divScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Divide</h1></div><div class="content-card text-center"><p class="text-3xl font-extrabold my-3" id="dvQ"></p><input id="dvAns" class="game-input" type="number"><div class="flex gap-2"><button class="btn-action flex-1" onclick="checkDiv()">Check</button><button class="bg-gray-200 font-extrabold px-4 rounded-lg" onclick="initDiv()">Next</button></div></div></div>
+<div id="remScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Remainder</h1></div><div class="content-card text-center"><p class="font-extrabold mb-3" id="rmQ"></p><input id="rmAns" class="game-input" type="number" placeholder="Remainder"><div class="flex gap-2"><button class="btn-action flex-1" onclick="checkRem()">Check</button><button class="bg-gray-200 font-extrabold px-4 rounded-lg" onclick="initRem()">Next</button></div></div></div>
+<div id="partScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Steps</h1></div><div class="content-card text-center"><p class="font-extrabold mb-3" id="ptQ"></p><div class="grid grid-cols-2 gap-3" id="ptOpts"></div></div></div>
+<div id="eqScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Equation</h1></div><div class="content-card text-center"><p class="font-extrabold mb-3" id="eqQ"></p><div class="grid grid-cols-2 gap-3" id="eqOpts"></div></div></div>
+<div id="arrScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Groups</h1></div><div class="content-card text-center"><p class="font-extrabold mb-3" id="arQ"></p><div class="grid grid-cols-2 gap-3" id="arOpts"></div></div></div>
+<div id="wordScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Stories</h1></div><div class="content-card text-center"><p class="font-extrabold mb-3" id="wdQ"></p><div class="grid grid-cols-2 gap-3" id="wdOpts"></div></div></div>
+<div id="memScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Memory</h1></div><div class="content-card text-center"><div class="memory-grid" id="memoryGrid"></div><div class="flex justify-between mt-4"><p id="memoryMoves" class="font-extrabold">Moves: 0</p><button class="btn-action" onclick="initMem()">Restart</button></div></div></div>
+<div id="raceScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Race</h1></div><div class="content-card text-center"><div class="font-extrabold">Points: <span id="racePts">0</span>/100</div><div class="race-track"><div class="car" id="raceCar">🏎️</div></div><p class="text-2xl font-extrabold my-3" id="raceQ"></p><div class="grid grid-cols-2 gap-3" id="raceOpts"></div></div></div>
+<div id="quickScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Speed</h1></div><div class="content-card text-center"><p class="text-2xl font-extrabold my-4" id="qkQ"></p><div class="grid grid-cols-2 gap-3" id="qkOpts"></div><p class="mt-4 font-extrabold" id="qkScore">Score: 0</p></div></div>
+<div id="dotsScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Groups</h1></div><div class="content-card text-center"><p class="font-extrabold mb-2" id="dtQ">Tap dots into groups of 4. 20 dots.</p><div class="flex flex-wrap gap-2 justify-center my-3" id="dtBox"></div><button class="btn-action w-full" onclick="checkDots()">Check groups</button><button class="bg-gray-200 font-extrabold w-full py-2 rounded-lg mt-2" onclick="initDots()">Reset</button></div></div>
+
+<div id="quizScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Mega quiz</h1><div id="quizProgress" class="font-extrabold bg-white text-emerald-700 px-3 py-1 rounded-lg">1/15</div></div>
+  <div class="content-card min-h-[260px]"><div id="quizQuestionArea"><h3 id="questionText" class="font-extrabold text-xl mb-6"></h3><div id="optionsGrid" class="grid gap-3"></div></div>
+  <div id="quizResultArea" style="display:none" class="text-center py-4"><div class="text-7xl">🏆</div><h2 class="text-3xl font-extrabold text-emerald-600 my-3">Finished!</h2><p class="font-extrabold mb-4">Score: <span id="finalScore" class="text-4xl text-blue-600">0</span>/15</p><button class="btn-action w-full py-4" onclick="initQuiz()">Again</button></div></div>
+</div>
+<div id="matchScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Match</h1></div>
+  <div class="content-card"><div class="grid grid-cols-2 gap-4">
+    <div class="flex flex-col gap-3" id="match-left">
+      <div class="match-item" data-id="a" onclick="selM('left',this)">20 ÷ 5</div>
+      <div class="match-item" data-id="b" onclick="selM('left',this)">96 ÷ 8</div>
+      <div class="match-item" data-id="c" onclick="selM('left',this)">192 ÷ 8</div>
+      <div class="match-item" data-id="d" onclick="selM('left',this)">21 ÷ 5</div>
+      <div class="match-item" data-id="e" onclick="selM('left',this)">135 ÷ 4</div>
+    </div>
+    <div class="flex flex-col gap-3" id="match-right">
+      <div class="match-item" data-id="c" onclick="selM('right',this)">24</div>
+      <div class="match-item" data-id="a" onclick="selM('right',this)">4</div>
+      <div class="match-item" data-id="e" onclick="selM('right',this)">33 R 3</div>
+      <div class="match-item" data-id="b" onclick="selM('right',this)">12</div>
+      <div class="match-item" data-id="d" onclick="selM('right',this)">4 R 1</div>
+    </div>
+  </div><button class="btn-action w-full mt-6" onclick="resetM()">Reset</button></div>
+</div>
+<div id="modelQPScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Model paper</h1></div>
+  <div class="content-card text-sm"><h2 class="text-xl font-extrabold text-center mb-3">Model Paper — Division Methods</h2>
+    <p>1. 20 sweets, 5 children. Each gets?</p><p>2. 96 ÷ 8 =</p><p>3. 192 ÷ 8 by partial quotients</p><p>4. 21 = 5 × ? + ?</p><p>5. 135 ÷ 4 quotient and remainder</p>
+    <button class="btn-action w-full mt-4" onclick="document.getElementById('modelAnswers').classList.toggle('hidden')">Answers</button>
+    <div id="modelAnswers" class="hidden mt-3 p-3 bg-green-50 rounded-xl">1) 4 2) 12 3) 24 4) 4 + 1 5) 33 R 3</div>
+  </div>
+</div>
+<div id="unitTestScreen" class="screen">
+  <div class="header no-print"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Unit test</h1></div>
+  <div class="flex gap-3 mb-4 no-print px-4">
+    <button class="flex-1 bg-blue-100 text-blue-700 py-3 rounded-xl font-extrabold" onclick="window.print()">🖨️ Print</button>
+    <button class="flex-1 bg-red-100 text-red-700 py-3 rounded-xl font-extrabold" onclick="downloadPDF()">⬇️ PDF</button>
+  </div>
+  <div class="content-card text-sm mx-4" id="printableQP" style="padding:28px">
+    <div class="text-center mb-4 border-b-2 border-black pb-2"><h2 class="text-xl font-extrabold">Unit Assessment</h2><p>Class 5 | Unit 4: Division Methods | 20 marks</p></div>
+    <p class="font-extrabold">1. Compute (6): 40÷8, 96÷8, 192÷8</p>
+    <p class="font-extrabold mt-3">2. Write related multiplication for 20÷5 (2)</p>
+    <p class="font-extrabold mt-3">3. Show partial quotients for 192÷8 (4)</p>
+    <p class="font-extrabold mt-3">4. Write dividend = divisor × quotient + remainder for 21÷5 and 135÷4 (4)</p>
+    <p class="font-extrabold mt-3">5. 3000 litres in 12 cans equally. Each can? (4)</p>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+</div>
+<script>
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function showToast(m,d=2000,ok=true){const t=document.getElementById('toast');t.innerText=m;t.style.background=ok?'#10b981':'#ef4444';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),d);}
+function shuffle(a){return[...a].sort(()=>Math.random()-.5);}
+function mcq(q,o,bank,n){const it=bank[Math.floor(Math.random()*bank.length)];document.getElementById(q).innerText=it.q;const box=document.getElementById(o);box.innerHTML='';shuffle(it.o).forEach(x=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=x;b.onclick=()=>{if(x===it.a){showToast('Correct!');setTimeout(n,700);}else showToast('Try again',1400,false);};box.appendChild(b);});}
+function initShare(){mcq('shQ','shOpts',[{q:'20 sweets, 5 children. Each?',a:'4',o:['4','5','20','15']},{q:'40 L into 8 cans. Each?',a:'5 L',o:['5 L','8 L','40 L','4 L']}],initShare);}
+function initInv(){mcq('ivQ','ivOpts',[{q:'20 ÷ 5 is related to',a:'5 × 4 = 20',o:['5 × 4 = 20','5 + 4','20 × 5','5 − 4']},{q:'If 8 × 12 = 96 then 96 ÷ 8 =',a:'12',o:['12','8','96','4']}],initInv);}
+const divs=[{q:'96 ÷ 8',a:12},{q:'40 ÷ 8',a:5},{q:'192 ÷ 8',a:24},{q:'20 ÷ 5',a:4},{q:'3000 ÷ 12',a:250}];
+let curD=divs[0];
+function initDiv(){curD=divs[Math.floor(Math.random()*divs.length)];document.getElementById('dvQ').innerText=curD.q;document.getElementById('dvAns').value='';}
+function checkDiv(){if(+document.getElementById('dvAns').value===curD.a){showToast('Yes!');setTimeout(initDiv,700);}else showToast('Think of a table',1600,false);}
+const rems=[{q:'21 ÷ 5 remainder?',a:1},{q:'135 ÷ 4 remainder?',a:3},{q:'23 ÷ 5 remainder?',a:3},{q:'17 ÷ 3 remainder?',a:2}];
+let curR=rems[0];
+function initRem(){curR=rems[Math.floor(Math.random()*rems.length)];document.getElementById('rmQ').innerText=curR.q;document.getElementById('rmAns').value='';}
+function checkRem(){if(+document.getElementById('rmAns').value===curR.a){showToast('Yes!');setTimeout(initRem,700);}else showToast('r < divisor',1600,false);}
+function initPart(){mcq('ptQ','ptOpts',[{q:'192÷8: 10+10+4 eights. Quotient?',a:'24',o:['24','14','192','8']},{q:'96÷8: 10 eights + 2 eights =',a:'12',o:['12','8','80','16']}],initPart);}
+function initEq(){mcq('eqQ','eqOpts',[{q:'21 = 5 × 4 + ?',a:'1',o:['1','5','4','0']},{q:'135 = 4 × 33 + ?',a:'3',o:['3','4','33','1']}],initEq);}
+function initArr(){mcq('arQ','arOpts',[{q:'20 dots in rows of 5. Rows?',a:'4',o:['4','5','20','15']},{q:'Equal groups of 8 from 96. Groups?',a:'12',o:['12','8','96','6']}],initArr);}
+function initWord(){mcq('wdQ','wdOpts',[{q:'3000 L shared among 12 cans',a:'250 L each',o:['250 L each','12 L','3000 L','24 L']},{q:'Remainder must be',a:'Less than divisor',o:['Less than divisor','Bigger than divisor','Equal always','Negative']}],initWord);}
+function initDots(){const box=document.getElementById('dtBox');box.innerHTML='';for(let i=0;i<20;i++){const d=document.createElement('div');d.className='w-8 h-8 rounded-full bg-sky-300 cursor-pointer';d.onclick=()=>{d.classList.toggle('bg-emerald-500');d.classList.toggle('bg-sky-300');};box.appendChild(d);}}
+function checkDots(){const n=[...document.getElementById('dtBox').children].filter(c=>c.classList.contains('bg-emerald-500')).length;if(n%4===0 && n>0)showToast(n/4+' group(s) of 4');else showToast('Colour multiples of 4',1800,false);}
+const pairs=[{id:1,val:'20÷5'},{id:1,val:'4'},{id:2,val:'96÷8'},{id:2,val:'12'},{id:3,val:'192÷8'},{id:3,val:'24'},{id:4,val:'21÷5'},{id:4,val:'4 R 1'},{id:5,val:'Inverse'},{id:5,val:'Multiply'},{id:6,val:'Remainder'},{id:6,val:'< divisor'}];
+let flipped=[],matched=0,moves=0;
+function initMem(){const g=document.getElementById('memoryGrid');g.innerHTML='';flipped=[];matched=0;moves=0;document.getElementById('memoryMoves').innerText='Moves: 0';shuffle(pairs).forEach(it=>{const c=document.createElement('div');c.className='memory-card font-extrabold';c.dataset.id=it.id;c.innerHTML='<div>'+it.val+'</div>';c.onclick=()=>flip(c);g.appendChild(c);});}
+function flip(card){if(flipped.length<2&&!card.classList.contains('revealed')&&!card.classList.contains('matched')){card.classList.add('revealed');flipped.push(card);if(flipped.length===2){moves++;document.getElementById('memoryMoves').innerText='Moves: '+moves;setTimeout(()=>{const[a,b]=flipped;if(a.dataset.id===b.dataset.id){a.classList.replace('revealed','matched');b.classList.replace('revealed','matched');matched+=2;if(matched===pairs.length)showToast('Great!');}else{a.classList.remove('revealed');b.classList.remove('revealed');}flipped=[];},550);}}}
+let racePts=0;
+function initRace(){racePts=0;document.getElementById('racePts').innerText=0;document.getElementById('raceCar').style.left='0%';nextRace();}
+function nextRace(){const bank=[{q:'40÷8',a:'5',o:['5','8','40']},{q:'8×12',a:'96',o:['96','20','12']}];const it=bank[Math.floor(Math.random()*bank.length)];document.getElementById('raceQ').innerText=it.q;const box=document.getElementById('raceOpts');box.innerHTML='';shuffle(it.o).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=o;b.onclick=()=>{if(o===it.a){racePts=Math.min(100,racePts+20);}document.getElementById('racePts').innerText=racePts;document.getElementById('raceCar').style.left=racePts+'%';if(racePts>=100)showToast('Win!');else nextRace();};box.appendChild(b);});}
+let qk=0;
+function initQuick(){const bank=[{q:'20÷4',a:'5',o:['5','4','8']},{q:'Remainder of 10÷3',a:'1',o:['1','3','0']}];const it=bank[Math.floor(Math.random()*bank.length)];document.getElementById('qkQ').innerText=it.q;const box=document.getElementById('qkOpts');box.innerHTML='';shuffle(it.o).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=o;b.onclick=()=>{if(o===it.a)qk++;document.getElementById('qkScore').innerText='Score: '+qk;initQuick();};box.appendChild(b);});}
+const quizData=[{q:'20÷5=',o:['4','5','20','15'],a:0},{q:'40÷8=',o:['5','8','4','40'],a:0},{q:'96÷8=',o:['12','8','96','16'],a:0},{q:'192÷8=',o:['24','12','8','16'],a:0},{q:'Related fact of 20÷5',o:['5×4=20','5+4','20×5','4−5'],a:0},{q:'21÷5 remainder',o:['1','5','4','0'],a:0},{q:'135÷4 =',o:['33 R 3','33','4 R 3','135'],a:0},{q:'Remainder compared to divisor is',o:['Smaller','Larger','Equal always','Negative'],a:0},{q:'Partial quotients for 96÷8',o:['10+2','8+8','96','1+1'],a:0},{q:'Check formula',o:['divisor×quotient+remainder','add only','subtract only','square'],a:0},{q:'3000÷12=',o:['250','12','3000','24'],a:0},{q:'Division is',o:['Equal sharing','Always remainder 0','Adding','Squaring'],a:0},{q:'8×12=96 so 96÷12=',o:['8','12','96','4'],a:0},{q:'21=5×4+1 means quotient',o:['4','5','1','21'],a:0},{q:'If remainder is 0, division is',o:['Exact','Impossible','Wrong','Infinite'],a:0}];
+let qi=0,qs=0;
+function initQuiz(){qi=0;qs=0;document.getElementById('quizResultArea').style.display='none';document.getElementById('quizQuestionArea').style.display='block';loadQ();}
+function loadQ(){document.getElementById('quizProgress').innerText=(qi+1)+'/15';const q=quizData[qi];document.getElementById('questionText').innerText=(qi+1)+'. '+q.q;const og=document.getElementById('optionsGrid');og.innerHTML='';q.o.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=o;b.onclick=()=>chkQ(i,b);og.appendChild(b);});}
+function chkQ(i,btn){const c=quizData[qi].a;document.querySelectorAll('#optionsGrid .quiz-opt').forEach(b=>b.disabled=true);if(i===c){btn.classList.add('bg-green-100','border-green-500');qs++;}else{btn.classList.add('bg-red-100','border-red-500');document.querySelectorAll('#optionsGrid .quiz-opt')[c].classList.add('bg-green-100','border-green-500');}setTimeout(()=>{qi++;if(qi<quizData.length)loadQ();else{document.getElementById('quizQuestionArea').style.display='none';document.getElementById('quizResultArea').style.display='block';document.getElementById('finalScore').innerText=qs;}},900);}
+let mL=null,mR=null;
+function selM(side,el){if(el.classList.contains('matched'))return;document.querySelectorAll('#match-'+side+' .match-item:not(.matched)').forEach(i=>i.classList.remove('selected'));el.classList.add('selected');if(side==='left')mL=el;else mR=el;if(mL&&mR){if(mL.dataset.id===mR.dataset.id){mL.className=mR.className='match-item matched';showToast('Yes!');}else{mL.classList.remove('selected');mR.classList.remove('selected');showToast('No',800,false);}mL=mR=null;}}
+function resetM(){document.querySelectorAll('#matchScreen .match-item').forEach(e=>e.className='match-item');mL=mR=null;}
+function downloadPDF(){html2pdf().set({margin:12,filename:'Std5_Maths_Unit4_EN_Test.pdf',html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4'}}).from(document.getElementById('printableQP')).save();}
+initShare();initInv();initDiv();initRem();initPart();initEq();initArr();initWord();initDots();
+</script>
+</body>
+</html>
